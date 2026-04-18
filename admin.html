@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinCore Bank | Admin</title>
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body data-page="admin">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">F</span>
+        <span><strong>FinCore Bank</strong><small>Unified Banking Workspace</small></span>
+      </a>
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Dashboard</a>
+        <a class="nav-link" href="customers.html">Customers</a>
+        <a class="nav-link" href="payments.html">Payments</a>
+        <a class="nav-link" href="loans.html">Loans</a>
+        <a class="nav-link active" href="admin.html">Admin</a>
+      </nav>
+    </header>
+
+    <section class="page-header">
+      <p class="eyebrow">Back office</p>
+      <h1>Branch controls and activity log</h1>
+      <p class="hero-copy">Review the full audit trail, change account status, and reset the simulator when you want a clean branch state.</p>
+    </section>
+
+    <main class="dashboard-grid">
+      <section class="panel panel-span-8 metrics metrics-rich">
+        <div><span>Total customers</span><strong data-metric="customers">0</strong></div>
+        <div><span>Total accounts</span><strong data-metric="accounts">0</strong></div>
+        <div><span>Total deposits</span><strong data-metric="deposits">Rs 0.00</strong></div>
+        <div><span>Total loan exposure</span><strong data-metric="loans">Rs 0.00</strong></div>
+      </section>
+
+      <section class="panel panel-span-4">
+        <h2>System actions</h2>
+        <div class="stack-actions">
+          <button id="reset-demo" type="button" class="secondary-button">Reset demo data</button>
+        </div>
+      </section>
+
+      <section class="panel panel-span-6">
+        <h2>Update account status</h2>
+        <form id="status-form" class="form-grid two-col">
+          <label>Account<select id="status-account" required></select></label>
+          <label>Status<select id="status-value"><option>Active</option><option>Frozen</option><option>Dormant</option></select></label>
+          <button type="submit">Update status</button>
+        </form>
+      </section>
+
+      <section class="panel panel-span-6">
+        <div class="panel-head">
+          <h2>Account overview</h2>
+          <span class="pill" id="admin-system-status">Ready</span>
+        </div>
+        <div id="admin-account-overview" class="compact-list"></div>
+      </section>
+
+      <section class="panel panel-span-12">
+        <div class="panel-head">
+          <h2>Activity log</h2>
+          <span class="pill">Recent first</span>
+        </div>
+        <div id="admin-log" class="timeline"></div>
+      </section>
+    </main>
+  </div>
+  <script src="bank.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

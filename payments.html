@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinCore Bank | Payments</title>
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body data-page="payments">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">F</span>
+        <span><strong>FinCore Bank</strong><small>Unified Banking Workspace</small></span>
+      </a>
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Dashboard</a>
+        <a class="nav-link" href="customers.html">Customers</a>
+        <a class="nav-link active" href="payments.html">Payments</a>
+        <a class="nav-link" href="loans.html">Loans</a>
+        <a class="nav-link" href="admin.html">Admin</a>
+      </nav>
+    </header>
+
+    <section class="page-header">
+      <p class="eyebrow">Payments desk</p>
+      <h1>Transfers, withdrawals, deposits, and bills</h1>
+      <p class="hero-copy">Run daily teller and online-banking style transactions with validations and a live ledger feed.</p>
+    </section>
+
+    <main class="dashboard-grid">
+      <section class="panel panel-span-6">
+        <h2>Cash operations</h2>
+        <form id="cash-form" class="form-grid two-col">
+          <label>Account<select id="cash-account" required></select></label>
+          <label>Action<select id="cash-type"><option value="deposit">Deposit</option><option value="withdraw">Withdraw</option></select></label>
+          <label>Amount<input id="cash-amount" type="number" min="0.01" step="0.01" required></label>
+          <label>Narration<input id="cash-note" type="text"></label>
+          <button type="submit">Post cash transaction</button>
+        </form>
+      </section>
+
+      <section class="panel panel-span-6">
+        <h2>Account transfer</h2>
+        <form id="transfer-form" class="form-grid two-col">
+          <label>From account<select id="transfer-from" required></select></label>
+          <label>To account<select id="transfer-to" required></select></label>
+          <label>Amount<input id="transfer-amount" type="number" min="0.01" step="0.01" required></label>
+          <label>Description<input id="transfer-note" type="text"></label>
+          <button type="submit">Submit transfer</button>
+        </form>
+      </section>
+
+      <section class="panel panel-span-5">
+        <h2>Bill payment</h2>
+        <form id="bill-form" class="form-grid">
+          <label>Account<select id="bill-account" required></select></label>
+          <label>Biller<input id="biller-name" type="text" required></label>
+          <label>Amount<input id="bill-amount" type="number" min="0.01" step="0.01" required></label>
+          <button type="submit">Pay bill</button>
+        </form>
+      </section>
+
+      <section class="panel panel-span-7">
+        <div class="panel-head">
+          <h2>Recent transactions</h2>
+          <span class="pill">Live ledger</span>
+        </div>
+        <div id="payments-feed" class="timeline"></div>
+      </section>
+    </main>
+  </div>
+  <script src="bank.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
